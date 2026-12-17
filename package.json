@@ -8,14 +8,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sameer-810/al-gazi-pos-frontend.git"
+    "url": "git+https://github.com/sameer-810/hotel-ghazi-pos-frontend.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/sameer-810/al-gazi-pos-frontend/issues"
+    "url": "https://github.com/sameer-810/hotel-ghazi-pos-frontend/issues"
   },
-  "homepage": "https://github.com/sameer-810/al-gazi-pos-frontend#readme"
+  "homepage": "https://github.com/sameer-810/hotel-ghazi-pos-frontend#readme"
 }
