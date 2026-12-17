@@ -1,0 +1,891 @@
+/* Kept separate from the legacy stylesheet so the order composer layout is
+   parsed independently and cannot be lost to older, unrelated CSS rules. */
+.modal-bg.pos-modal-bg {
+  box-sizing: border-box;
+  display: grid;
+  place-items: start center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 14px;
+  overscroll-behavior: contain;
+}
+
+.pos-modal {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(1500px, 100%);
+  max-width: 1500px;
+  min-height: min(720px, calc(100dvh - 28px));
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+.pos-modal > .modal-head,
+.pos-modal > .pos-service-bar,
+.pos-modal > .pos-order-layout,
+.pos-modal > .modal-actions.order-actions {
+  min-width: 0;
+}
+
+.pos-modal > .modal-head,
+.pos-modal > .pos-service-bar,
+.pos-modal > .modal-actions.order-actions {
+  flex: 0 0 auto;
+}
+
+.pos-modal > .modal-head { order: 0; margin: 0; }
+.pos-modal > .pos-service-bar {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 10px;
+}
+.pos-modal > .pos-service-bar .pos-service-fields {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  gap: 8px;
+  min-width: 0;
+}
+.pos-modal .pos-customer-fields,
+.pos-modal .order-schedule-controls,
+.pos-modal .pos-channel-fields { display: contents; }
+.pos-modal .pos-service-fields .field { min-width: 0; margin: 0; }
+.pos-modal .pos-service-fields input,
+.pos-modal .pos-service-fields select { width: 100%; min-width: 0; }
+
+.pos-modal > .pos-order-layout {
+  order: 2;
+  display: grid;
+  flex: 0 0 420px;
+  grid-template-columns: minmax(0, 1.12fr) minmax(320px, .88fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  min-height: 420px;
+  margin: 0;
+  overflow: visible;
+}
+.pos-modal .pos-menu-panel,
+.pos-modal .pos-cart-panel {
+  box-sizing: border-box;
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  padding: 12px;
+  overflow: hidden;
+}
+.pos-modal .pos-display-mode,
+.pos-modal .pos-search-row,
+.pos-modal .pos-item-options,
+.pos-modal .pos-cart-heading,
+.pos-modal .pos-discount-controls,
+.pos-modal .pos-payments { flex: 0 0 auto; min-width: 0; }
+.pos-modal .pos-catalog-layout {
+  display: grid;
+  grid-template-columns: minmax(100px, 140px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+  gap: 8px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.pos-modal .pos-category-list {
+  min-height: 0;
+  max-height: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.pos-modal .pos-catalog-content {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+.pos-modal .pos-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr));
+  align-content: start;
+  flex: 1 1 0;
+  width: 100%;
+  height: auto;
+  min-height: 160px;
+  max-height: none;
+  gap: 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.pos-modal .pos-menu-tile { min-width: 0; min-height: 68px; overflow-wrap: anywhere; }
+.pos-modal .pos-cart-panel { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+.pos-modal .pos-cart-panel .bill-lines {
+  flex: 1 1 auto;
+  min-height: 80px;
+  max-height: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.pos-modal > .modal-actions.order-actions {
+  order: 3;
+  position: static;
+  z-index: 2;
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0 -18px -18px;
+  padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.pos-modal > .modal-actions.order-actions > .btn { flex: 0 1 auto; min-width: 0; white-space: nowrap; }
+.pos-modal .field,
+.pos-modal input,
+.pos-modal select,
+.pos-modal textarea,
+.pos-modal button { box-sizing: border-box; min-width: 0; max-width: 100%; }
+
+/* Keyboard billing is a readable pick list. Keep each dish on its own row;
+   legacy POS rules use a stronger grid selector and could collapse the cards. */
+.pos-modal.keyboard-mode .pos-menu-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch;
+  gap: 7px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.pos-modal.keyboard-mode .pos-menu-tile {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 54px;
+  padding: 9px 42px 9px 12px;
+  overflow: hidden;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.pos-modal.keyboard-mode .pos-menu-tile b {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.pos-modal.keyboard-mode .pos-menu-tile small {
+  max-width: 140px;
+  padding: 0;
+  white-space: nowrap;
+}
+.pos-modal:not(.keyboard-mode) .pos-menu-tile b {
+  min-width: 0;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.pos-modal:not(.keyboard-mode) .pos-menu-grid {
+  grid-auto-rows: minmax(96px, auto);
+}
+.pos-modal:not(.keyboard-mode) .pos-menu-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  min-height: 96px;
+  height: auto;
+  gap: 8px;
+  padding: 10px 12px;
+}
+.pos-modal:not(.keyboard-mode) .pos-menu-tile small {
+  flex: 0 0 auto;
+  min-height: 1.35em;
+  max-width: 100%;
+  margin-top: auto;
+  padding-right: 28px;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* Keep the mobile catalog readable on narrow phone viewports. */
+@media (max-width: 600px) {
+  .pos-modal .pos-menu-panel { height: 500px; }
+  .pos-modal > .pos-order-layout { grid-template-rows: 500px auto; }
+  .pos-modal .pos-catalog-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 0;
+  }
+  .pos-modal .pos-category-list {
+    display: flex;
+    flex-direction: row;
+    gap: 7px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 0 6px;
+    scrollbar-width: thin;
+  }
+  .pos-modal .pos-category-list button {
+    flex: 0 0 auto;
+    min-width: max-content;
+    white-space: nowrap;
+  }
+  .pos-modal:not(.keyboard-mode) .pos-menu-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(88px, auto);
+  }
+  .pos-modal:not(.keyboard-mode) .pos-menu-tile {
+    min-height: 88px;
+  }
+  .pos-modal:not(.keyboard-mode) .pos-menu-tile small {
+    padding-right: 32px;
+  }
+}
+
+/* Turn wide data tables into readable cards on phones. */
+@media (max-width: 600px) {
+  .panel:has([data-menu-diet]) .scroll,
+  .paid-bill-history .orders-table-scroll {
+    overflow: visible;
+    border: 0;
+  }
+  .panel:has([data-menu-diet]) table,
+  .paid-bill-history .orders-table-scroll table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+  }
+  .panel:has([data-menu-diet]) thead,
+  .paid-bill-history .orders-table-scroll thead { display: none; }
+  .panel:has([data-menu-diet]) tbody,
+  .paid-bill-history .orders-table-scroll tbody {
+    display: grid;
+    gap: 10px;
+  }
+  .panel:has([data-menu-diet]) tbody tr,
+  .paid-bill-history .orders-table-scroll tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-soft);
+  }
+  .panel:has([data-menu-diet]) tbody td,
+  .paid-bill-history .orders-table-scroll tbody td {
+    display: grid;
+    min-width: 0;
+    align-content: start;
+    gap: 5px;
+    padding: 8px;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+  }
+  .panel:has([data-menu-diet]) tbody td::before,
+  .paid-bill-history .orders-table-scroll tbody td::before {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .04em;
+  }
+  .panel:has([data-menu-diet]) tbody td:nth-child(2)::before { content: "CATEGORY"; }
+  .panel:has([data-menu-diet]) tbody td:nth-child(3)::before { content: "TYPE"; }
+  .panel:has([data-menu-diet]) tbody td:nth-child(4)::before { content: "PRICE / PORTION"; }
+  .panel:has([data-menu-diet]) tbody td:nth-child(5)::before { content: "AVAILABILITY"; }
+  .panel:has([data-menu-diet]) tbody td:nth-child(6)::before { content: "ACTIONS"; }
+  .panel:has([data-menu-diet]) tbody td:first-child,
+  .panel:has([data-menu-diet]) tbody td:nth-child(4),
+  .panel:has([data-menu-diet]) tbody td:last-child,
+  .paid-bill-history .orders-table-scroll tbody td:nth-child(1),
+  .paid-bill-history .orders-table-scroll tbody td:nth-child(2),
+  .paid-bill-history .orders-table-scroll tbody td:nth-child(3),
+  .paid-bill-history .orders-table-scroll tbody td:nth-child(4),
+  .paid-bill-history .orders-table-scroll tbody td:nth-child(5),
+  .paid-bill-history .orders-table-scroll tbody td:nth-child(8) { grid-column: 1 / -1; }
+  .panel:has([data-menu-diet]) tbody td:first-child b,
+  .panel:has([data-menu-diet]) tbody td:first-child small { display: block; }
+  .panel:has([data-menu-diet]) tbody td:first-child small { margin-top: 4px; line-height: 1.45; }
+  .panel:has([data-menu-diet]) tbody td:last-child .actions { gap: 8px; }
+  .panel:has([data-menu-diet]) tbody td:last-child .actions button,
+  .paid-bill-history .orders-table-scroll tbody td:last-child .btn {
+    min-height: 42px;
+    white-space: nowrap;
+  }
+  .paid-bill-history .orders-table-scroll tbody td:nth-child(1)::before { content: "BILL"; }
+  .paid-bill-history .orders-table-scroll tbody td:nth-child(2)::before { content: "DATE / TIME"; }
+  .paid-bill-history .orders-table-scroll tbody td:nth-child(3)::before { content: "TYPE / TABLE"; }
+  .paid-bill-history .orders-table-scroll tbody td:nth-child(4)::before { content: "CUSTOMER"; }
+  .paid-bill-history .orders-table-scroll tbody td:nth-child(5)::before { content: "ITEMS"; }
+  .paid-bill-history .orders-table-scroll tbody td:nth-child(6)::before { content: "PAID"; }
+  .paid-bill-history .orders-table-scroll tbody td:nth-child(7)::before { content: "METHOD"; }
+  .paid-bill-history .orders-table-scroll tbody td:nth-child(8)::before { content: "RECEIPT"; }
+  .paid-bill-history .order-items-summary { display: block; max-width: 100%; }
+}
+
+@media (max-width: 1100px) {
+  .pos-modal > .pos-service-bar .pos-service-fields { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pos-modal > .pos-order-layout { grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr); }
+  .pos-modal .pos-menu-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 125px), 1fr)); }
+}
+@media (max-width: 900px) {
+  .modal-bg.pos-modal-bg { place-items: start stretch; padding: 0; }
+  .pos-modal { width: 100%; min-height: 100dvh; padding: 14px; border-radius: 0; }
+  .pos-modal > .pos-service-bar .pos-service-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pos-modal > .pos-order-layout {
+    flex: 0 0 auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 460px auto;
+    min-height: 0;
+  }
+  .pos-modal .pos-menu-panel { height: 460px; }
+  .pos-modal .pos-cart-panel { height: auto; min-height: 380px; }
+  .pos-modal > .modal-actions.order-actions { margin: 0 -14px -14px; padding-right: 14px; padding-left: 14px; }
+}
+@media (max-width: 600px) {
+  .pos-modal { padding: 10px; }
+  .pos-modal > .pos-service-bar .pos-service-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pos-modal .pos-service-fields .field:has(#order-note),
+  .pos-modal .pos-service-fields .field:has(#address) { grid-column: 1 / -1; }
+  .pos-modal .pos-search-row { grid-template-columns: minmax(0, 1fr); }
+  .pos-modal .pos-catalog-layout { grid-template-columns: minmax(76px, 94px) minmax(0, 1fr); }
+  .pos-modal .pos-menu-panel { height: 440px; padding: 9px; }
+  .pos-modal > .pos-order-layout { grid-template-rows: 440px auto; }
+  .pos-modal .pos-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pos-modal.keyboard-mode .pos-menu-grid { grid-template-columns: minmax(0, 1fr); }
+  .pos-modal > .modal-actions.order-actions { margin: 0 -10px -10px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+  .pos-modal > .modal-actions.order-actions .btn { flex: 1 1 auto; min-width: calc(50% - 8px); white-space: normal; }
+}
+@media (max-width: 380px) {
+  .pos-modal .pos-menu-grid { grid-template-columns: minmax(0, 1fr); }
+  .pos-modal > .modal-actions.order-actions .btn { min-width: 100%; }
+}
+@media (max-height: 600px) and (min-width: 901px) {
+  .modal-bg.pos-modal-bg { padding: 6px; }
+  .pos-modal { gap: 6px; min-height: 0; padding: 12px; }
+  .pos-modal > .pos-service-bar { gap: 5px; padding: 7px; }
+  .pos-modal > .pos-order-layout { flex-basis: 260px; min-height: 260px; gap: 8px; }
+  .pos-modal .pos-menu-panel,
+  .pos-modal .pos-cart-panel { padding: 8px; }
+}
+
+/* Restaurant POS hierarchy: prominent service modes, readable dishes,
+   compact quantity and price controls, and a persistent desktop cart. */
+.pos-modal > .pos-service-bar {
+  gap: 12px;
+  padding: 14px;
+}
+.pos-modal > .pos-service-bar .pos-service-tabs {
+  width: min(100%, 720px);
+  min-height: 54px;
+  gap: 6px;
+  border-radius: 12px;
+}
+.pos-modal > .pos-service-bar .pos-service-tabs button {
+  min-height: 46px;
+  padding: 10px 16px;
+  font-size: 15px;
+}
+.pos-modal > .pos-order-layout {
+  grid-template-columns: minmax(0, 1.22fr) minmax(350px, .78fr);
+  flex-basis: 520px;
+  min-height: 520px;
+  gap: 14px;
+}
+.pos-modal .pos-menu-panel,
+.pos-modal .pos-cart-panel { padding: 16px; }
+.pos-modal .pos-catalog-layout {
+  grid-template-columns: minmax(130px, 170px) minmax(0, 1fr);
+  gap: 12px;
+}
+.pos-modal .pos-category-list { gap: 7px; }
+.pos-modal .pos-category-list button {
+  min-height: 46px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+.pos-modal .pos-catalog-content { gap: 8px; }
+.pos-modal .pos-favorites { padding: 7px 10px; }
+.pos-modal .pos-favorites:has(.quick-items .sub) { display: none; }
+.pos-modal .pos-favorites .quick-items {
+  display: flex;
+  gap: 6px;
+  max-height: 42px;
+  overflow-x: auto;
+}
+.pos-modal .pos-favorites .quick-items .btn { flex: 0 0 auto; min-height: 34px; }
+.pos-modal .pos-menu-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 185px), 1fr));
+  gap: 11px;
+}
+.pos-modal:not(.keyboard-mode) .pos-menu-grid { grid-auto-rows: minmax(156px, auto); }
+.pos-modal:not(.keyboard-mode) .pos-menu-tile {
+  position: relative;
+  min-height: 156px;
+  padding: 12px 14px;
+  border-radius: 13px;
+}
+.pos-modal:not(.keyboard-mode) .pos-menu-tile b {
+  padding-right: 30px;
+  font-size: clamp(15px, 1.05vw, 18px);
+  font-weight: 750;
+  line-height: 1.35;
+}
+.pos-modal:not(.keyboard-mode) .pos-menu-tile small {
+  color: var(--g);
+  font-size: 16px;
+  font-weight: 750;
+}
+.pos-modal .pos-menu-image {
+  display: block;
+  width: 100%;
+  height: 84px;
+  flex: 0 0 84px;
+  object-fit: cover;
+  border-radius: 9px;
+  background: var(--surface);
+}
+.pos-modal .pos-catalog-layout,
+.pos-modal .pos-category-list,
+.pos-modal .pos-menu-grid { overscroll-behavior: contain; }
+.pos-modal .pos-category-list,
+.pos-modal .pos-menu-grid { touch-action: pan-y; scrollbar-width: thin; }
+.pos-modal.keyboard-mode .pos-menu-tile {
+  min-height: 62px;
+  padding: 10px 46px 10px 14px;
+}
+.pos-modal.keyboard-mode .pos-menu-tile b { font-size: 15px; }
+.pos-modal.keyboard-mode .pos-menu-tile small { font-size: 13px; }
+.pos-modal .pos-item-options { gap: 8px; }
+.pos-modal .pos-item-options .field { font-size: 12px; }
+.pos-modal .pos-item-options input,
+.pos-modal .pos-item-options select,
+.pos-modal .pos-item-options .btn { min-height: 40px; }
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .pos-modal > .pos-order-layout { grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr); }
+  .pos-modal .pos-catalog-layout { grid-template-columns: minmax(112px, 140px) minmax(0, 1fr); }
+  .pos-modal .pos-menu-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); }
+}
+@media (max-width: 900px) {
+  .pos-modal > .pos-order-layout { flex-basis: auto; }
+  .pos-modal .pos-menu-panel { height: 520px; }
+  .pos-modal > .pos-order-layout { grid-template-rows: 520px auto; }
+  .pos-modal:not(.keyboard-mode) .pos-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .pos-modal > .pos-service-bar .pos-service-tabs { width: 100%; }
+  .pos-modal > .pos-service-bar .pos-service-tabs button { min-height: 44px; padding: 8px 6px; font-size: 13px; }
+  .pos-modal .pos-menu-panel { height: 500px; }
+  .pos-modal > .pos-order-layout { grid-template-rows: 500px auto; }
+  .pos-modal .pos-catalog-layout {
+    grid-template-columns: minmax(92px, 112px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .pos-modal .pos-category-list {
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 0 2px 0 0;
+  }
+  .pos-modal .pos-category-list button {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+  }
+  .pos-modal .pos-menu-grid { grid-template-columns: minmax(0, 1fr); }
+  .pos-modal:not(.keyboard-mode) .pos-menu-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(96px, auto); }
+  .pos-modal:not(.keyboard-mode) .pos-menu-tile { min-height: 96px; }
+  .pos-modal .pos-menu-image { height: 58px; flex-basis: 58px; }
+  .pos-modal .pos-menu-panel { flex: 0 0 500px; min-height: 500px; }
+  .pos-modal .pos-catalog-layout { min-height: 0; }
+  .pos-modal .pos-category-list { min-height: 0; max-height: none; }
+}
+
+.paid-bills-mobile { display: none; }
+@media (max-width: 600px) {
+  .paid-bill-history .paid-bills-desktop { display: none; }
+  .paid-bill-history .paid-bills-mobile { display: grid; gap: 8px; }
+  .paid-bill-accordion {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-soft);
+    overflow: hidden;
+  }
+  .paid-bill-accordion > summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 18px;
+    align-items: center;
+    gap: 10px;
+    min-height: 68px;
+    padding: 10px 12px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .paid-bill-accordion > summary::-webkit-details-marker { display: none; }
+  .paid-bill-summary-main,
+  .paid-bill-summary-total { display: grid; min-width: 0; gap: 4px; }
+  .paid-bill-summary-main b { overflow-wrap: anywhere; }
+  .paid-bill-summary-main small,
+  .paid-bill-summary-total small,
+  .paid-bill-details small { color: var(--muted); font-size: 11px; line-height: 1.35; }
+  .paid-bill-summary-total { justify-items: end; white-space: nowrap; }
+  .paid-bill-summary-total b { font-size: 15px; }
+  .paid-bill-chevron { color: var(--g); font-size: 18px; transition: transform .16s ease; }
+  .paid-bill-accordion[open] .paid-bill-chevron { transform: rotate(180deg); }
+  .paid-bill-details {
+    display: grid;
+    gap: 10px;
+    padding: 0 12px 12px;
+    border-top: 1px solid var(--line);
+  }
+  .paid-bill-details > div { display: grid; gap: 4px; min-width: 0; padding-top: 8px; }
+  .paid-bill-details .order-items-summary { overflow-wrap: anywhere; }
+  .paid-bill-details .btn { width: 100%; min-height: 42px; }
+}
+
+/* Guided two-step order entry: build the cart first, settle it in a focused
+   second screen. */
+.pos-modal [hidden] { display: none !important; }
+.pos-modal .pos-step-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 2px 8px;
+}
+.pos-modal .pos-step-pill {
+  flex: none;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--g);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+.pos-modal .pos-step-banner > div { display: grid; gap: 2px; }
+.pos-modal .pos-step-banner b { font-size: 17px; }
+.pos-modal .pos-step-banner > div > span { color: var(--muted); font-size: 13px; }
+.pos-modal .pos-go-checkout {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 12px 16px;
+  font-size: 17px;
+}
+.pos-modal .pos-go-checkout b { font-size: 22px; }
+.pos-modal .pos-go-checkout:disabled,
+.pos-modal .pos-footer-go:disabled { cursor: not-allowed; opacity: .55; }
+.pos-modal:not(.checkout-mode) #bill-total .bill-breakdown > :not(strong) { display: none; }
+.pos-modal #bill-total .bill-breakdown strong:last-child { font-size: 27px; text-align: right; }
+.pos-modal .pos-checkout-context {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+.pos-modal:not(.checkout-mode) .pos-discount-controls,
+.pos-modal:not(.checkout-mode) .pos-payments { display: none !important; }
+.pos-modal.checkout-mode > .pos-service-bar { display: none; }
+.pos-modal.checkout-mode > .pos-order-layout {
+  flex: 0 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  min-height: 0;
+}
+.pos-modal.checkout-mode .pos-menu-panel { display: none; }
+.pos-modal.checkout-mode .pos-cart-panel {
+  grid-column: 1 / -1;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+.pos-modal.checkout-mode .pos-cart-panel .bill-lines {
+  flex: 0 0 auto;
+  max-height: min(42vh, 440px);
+}
+.pos-modal.checkout-mode .pos-discount-controls,
+.pos-modal.checkout-mode .pos-payments { display: grid; }
+.pos-modal.checkout-mode .pos-discount-controls {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+}
+.pos-modal.checkout-mode .pos-payment-methods {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.pos-modal.checkout-mode .pos-payment-methods > span { grid-column: 1 / -1; font-size: 15px; font-weight: 750; }
+.pos-modal.checkout-mode .pos-payment-methods button {
+  min-height: 50px;
+  padding: 8px;
+  font-size: 16px;
+  font-weight: 750;
+}
+.pos-modal.checkout-mode .pos-payments > .field#part-payment-field { grid-column: 1 / -1; }
+.pos-modal .pos-footer-go { display: none; }
+.pos-modal:not(.checkout-mode) .modal-actions.order-actions [data-checkout-action] { display: none !important; }
+.pos-modal.checkout-mode .modal-actions.order-actions .pos-footer-go { display: none !important; }
+
+@media (max-width: 900px) {
+  .pos-modal.checkout-mode > .pos-order-layout { grid-template-rows: auto; }
+  .pos-modal.checkout-mode .pos-cart-panel { min-height: 0; }
+  .pos-modal:not(.checkout-mode) .modal-actions.order-actions .pos-footer-go {
+    display: inline-flex;
+    flex: 1 1 auto;
+    justify-content: space-between;
+    min-height: 48px;
+    font-size: 15px;
+  }
+  .pos-modal.checkout-mode .modal-actions.order-actions #footer-back-to-menu {
+    display: inline-flex;
+    min-height: 46px;
+    flex: 1 1 100%;
+  }
+}
+@media (max-width: 600px) {
+  .pos-modal .pos-step-banner { gap: 9px; }
+  .pos-modal .pos-step-banner b { font-size: 16px; }
+  .pos-modal .pos-step-banner > div > span { font-size: 12px; }
+  .pos-modal .pos-go-checkout { display: none !important; }
+  .pos-modal.checkout-mode .pos-discount-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pos-modal.checkout-mode .pos-payment-methods { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pos-modal.checkout-mode .pos-payment-methods button { min-height: 48px; }
+  .pos-modal.checkout-mode .pos-payments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pos-modal.checkout-mode .pos-payments .pos-payment-methods,
+  .pos-modal.checkout-mode .pos-payments .pos-qr-button,
+  .pos-modal.checkout-mode .pos-payments .pos-paid-toggle,
+  .pos-modal.checkout-mode .pos-payments .pos-split-summary { grid-column: 1 / -1; }
+  .pos-modal.checkout-mode .pos-payments > .field#part-payment-field { grid-template-columns: minmax(0, 1fr); }
+  .pos-modal.checkout-mode .pos-modal-actions { gap: 8px; }
+  .pos-modal #bill-total .bill-breakdown strong:last-child { font-size: 24px; }
+}
+
+/* Keep the order-entry cart compact so the dish menu gets the working space. */
+@media (min-width: 901px) {
+  .pos-modal:not(.checkout-mode) > .pos-order-layout {
+    grid-template-columns: minmax(0, 1.8fr) minmax(320px, .7fr);
+  }
+  .pos-modal:not(.checkout-mode) .pos-cart-panel {
+    align-self: start;
+    height: fit-content;
+    min-height: 0;
+    overflow: visible;
+  }
+  .pos-modal:not(.checkout-mode) .pos-cart-panel .bill-lines {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: clamp(110px, 28vh, 220px);
+    overflow-y: auto;
+  }
+}
+
+/* Fit the payment step into a calmer, shorter desktop checkout workspace. */
+@media (min-width: 901px) {
+  .pos-modal.checkout-mode {
+    width: min(1200px, 100%);
+    max-width: 1200px;
+    min-height: 0;
+    max-height: calc(100dvh - 24px);
+    gap: 8px;
+    padding: 14px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .pos-modal.checkout-mode > .modal-head h2 { font-size: 22px; }
+  .pos-modal.checkout-mode .pos-step-banner { padding: 0 2px 4px; }
+  .pos-modal.checkout-mode > .pos-order-layout { gap: 8px; }
+  .pos-modal.checkout-mode .pos-cart-panel { padding: 12px; }
+  .pos-modal.checkout-mode .pos-cart-panel .bill-lines {
+    max-height: min(22vh, 190px);
+    min-height: 0;
+  }
+  .pos-modal.checkout-mode .pos-discount-controls,
+  .pos-modal.checkout-mode .pos-payments { gap: 8px; }
+  .pos-modal.checkout-mode .pos-payment-methods button { min-height: 44px; }
+  .pos-modal.checkout-mode > .modal-actions.order-actions {
+    position: sticky;
+    bottom: -14px;
+    margin-right: -14px;
+    margin-bottom: -14px;
+    margin-left: -14px;
+    padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Responsive POS layout uses the dialog's actual width, so it still works
+   when a phone browser requests the desktop site and reports a wide viewport. */
+.pos-modal {
+  container-name: pos-dialog;
+  container-type: inline-size;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@container pos-dialog (max-width: 900px) {
+  .pos-modal > .pos-order-layout,
+  .pos-modal.checkout-mode > .pos-order-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto;
+    flex: 0 0 auto;
+    min-height: 0;
+  }
+
+  .pos-modal .pos-menu-panel {
+    width: 100%;
+    height: 500px;
+    min-width: 0;
+  }
+
+  .pos-modal .pos-cart-panel {
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    min-height: 300px;
+  }
+
+  .pos-modal.checkout-mode .pos-cart-panel { min-height: 0; }
+}
+
+@container pos-dialog (max-width: 600px) {
+  .pos-modal { padding: 12px; gap: 10px; }
+  .pos-modal > .modal-head h2 { font-size: 23px; }
+  .pos-modal > .pos-service-bar { padding: 12px; }
+  .pos-modal > .pos-service-bar .pos-service-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .pos-modal .pos-service-fields .field:has(#order-note),
+  .pos-modal .pos-service-fields .field:has(#address) { grid-column: 1 / -1; }
+  .pos-modal .pos-service-tabs { width: 100%; }
+  .pos-modal .pos-service-tabs button { min-height: 46px; padding: 8px 5px; font-size: 14px; }
+  .pos-modal .pos-order-layout { gap: 10px; }
+  .pos-modal .pos-menu-panel { height: 510px; padding: 12px; }
+  .pos-modal .pos-cart-panel { padding: 14px; }
+  .pos-modal .pos-search-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .pos-modal .pos-search-row .field,
+  .pos-modal .pos-service-fields .field { font-size: 13px; }
+  .pos-modal .pos-search-row input,
+  .pos-modal .pos-service-fields input,
+  .pos-modal .pos-service-fields select { min-height: 44px; font-size: 16px; }
+  .pos-modal .pos-catalog-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 8px;
+  }
+  .pos-modal .pos-category-list {
+    display: flex;
+    flex-direction: row;
+    gap: 7px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 1px 7px;
+    scrollbar-width: thin;
+    touch-action: pan-x;
+  }
+  .pos-modal .pos-category-list button {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: max-content;
+    min-height: 40px;
+    padding: 8px 12px;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .pos-modal:not(.keyboard-mode) .pos-menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(104px, auto);
+    min-height: 0;
+    gap: 8px;
+  }
+  .pos-modal:not(.keyboard-mode) .pos-menu-tile {
+    min-height: 104px;
+    padding: 10px;
+  }
+  .pos-modal:not(.keyboard-mode) .pos-menu-tile b { padding-right: 24px; font-size: 15px; }
+  .pos-modal:not(.keyboard-mode) .pos-menu-tile .pos-item-price { font-size: 16px; }
+  .pos-modal .pos-menu-image { height: 58px; flex-basis: 58px; }
+  .pos-modal.keyboard-mode .pos-menu-grid { grid-template-columns: minmax(0, 1fr); }
+  .pos-modal .pos-item-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pos-modal .pos-item-options .btn { grid-column: 1 / -1; min-height: 48px; }
+  .pos-modal > .modal-actions.order-actions {
+    position: sticky;
+    bottom: calc(-12px - env(safe-area-inset-bottom));
+    margin: 0 -12px -12px;
+    padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .pos-modal > .modal-actions.order-actions .btn { width: 100%; min-width: 0; min-height: 44px; padding: 8px; white-space: normal; }
+  .pos-modal:not(.checkout-mode) .modal-actions.order-actions .pos-footer-go { grid-column: 1 / -1; }
+  .pos-modal.checkout-mode .pos-payment-methods { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .pos-modal-bg { width: 100vw; }
+  .pos-modal > .pos-order-layout,
+  .pos-modal.checkout-mode > .pos-order-layout { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* Existing dine-in ticket context for table continuations. */
+.pos-modal > .pos-table-order{order:1;flex:0 0 auto}
+.pos-table-order[hidden],.pos-loyalty-redemption[hidden]{display:none!important}
+.pos-table-order{display:grid;gap:.3rem;margin:0 0 .75rem;padding:.75rem 1rem;border:1px solid var(--line);border-left:4px solid var(--g);border-radius:12px;background:var(--surface-soft);color:var(--ink);font-size:.95rem;line-height:1.4;overflow-wrap:anywhere}
+.pos-table-order span,.pos-table-order small{color:var(--muted,#647067)}
+.pos-loyalty-redemption{display:grid;grid-template-columns:minmax(130px,220px) minmax(0,1fr);align-items:end;gap:.5rem .75rem;padding:.6rem 0}
+.pos-loyalty-redemption small{align-self:center;color:var(--muted,#647067);line-height:1.4}
+@media (max-width: 600px){.pos-loyalty-redemption{grid-template-columns:1fr}}
+
+
+/* Portrait phones need a full-width dish row; two narrow cards caused names
+   and prices to wrap into hard-to-read columns. Keep action labels on one line. */
+@container pos-dialog (max-width: 600px) {
+  .pos-modal:not(.keyboard-mode) .pos-menu-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(88px, auto);
+  }
+  .pos-modal:not(.keyboard-mode) .pos-menu-tile {
+    min-height: 88px;
+  }
+  .pos-modal > .modal-actions.order-actions .btn {
+    white-space: nowrap;
+    font-size: clamp(11px, 3.5vw, 13px);
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+}

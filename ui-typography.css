@@ -1,0 +1,316 @@
+/* Shared readable type scale for restaurant staff and the platform console. */
+body { font-size: 16px; line-height: 1.5; }
+
+.brand { font-size: 25px; }
+.brand small { font-size: 12px; }
+.sub,
+.page-head p,
+.panel-description,
+.assistant-panel p,
+.help-grid p { font-size: 15px; line-height: 1.55; }
+
+.field { font-size: 15px; }
+.field input,
+.field select,
+.toolbar input,
+.toolbar select { min-height: 48px; font-size: 16px; }
+.field small { font-size: 13px; }
+.btn { min-height: 44px; padding: 10px 17px; font-size: 15px; }
+
+.side .brand { font-size: 22px; }
+.branch { font-size: 14px; }
+.branch small,
+.nav-title { font-size: 12px; }
+.side nav button { min-height: 48px; font-size: 15px; }
+.nav-icon { font-size: 19px; }
+.profile b { font-size: 14px; }
+.profile small,
+.top,
+.top-actions > span { font-size: 14px; }
+
+.page-head h1 { font-size: clamp(30px, 2.4vw, 36px); }
+.metric span { font-size: 14px; }
+.metric strong { font-size: clamp(26px, 2.2vw, 32px); }
+.panel h2 { font-size: 22px; }
+.panel-head p { font-size: 14px; line-height: 1.5; }
+.org-title b,
+.recent-row b { font-size: 15px; }
+.org-details,
+.recent-row small,
+.chart-legend p,
+.help-grid b { font-size: 14px; }
+.org-actions .btn { font-size: 14px; }
+.donut small,
+.form-feedback { font-size: 13px; }
+.table-status-legend { font-size: 15px; }
+.toolbar input,
+.toolbar select { font-size: 15px; }
+
+th { font-size: 12px; }
+td { font-size: 14px; }
+td code { font-size: 13px; }
+.badge { min-height: 28px; padding: 5px 11px; font-size: 12px; }
+.actions button { min-height: 38px; padding: 6px 11px; font-size: 13px; }
+.empty,
+.error,
+.toast { font-size: 14px; }
+.modal-head h2 { font-size: 23px; }
+.feature-picker-head { font-size: 14px; }
+
+/* Order entry stays easy to scan while leaving room for the dish list. */
+.pos-modal .pos-service-tabs button { font-size: 16px; }
+.pos-modal .pos-display-mode,
+.pos-modal .pos-display-mode button { font-size: 15px; }
+.pos-modal .pos-search-row .field,
+.pos-modal .pos-service-fields .field { font-size: 15px; }
+.pos-modal .pos-search-row input,
+.pos-modal .pos-service-fields input,
+.pos-modal .pos-service-fields select { font-size: 16px; }
+.pos-modal:not(.keyboard-mode) .pos-menu-tile b { font-size: clamp(16px, 1vw, 18px); line-height: 1.35; }
+.pos-modal:not(.keyboard-mode) .pos-menu-tile .pos-item-price { font-size: 19px; font-weight: 800; }
+.pos-modal:not(.keyboard-mode) .pos-menu-tile .pos-item-code { font-size: 12px; }
+.pos-modal.keyboard-mode .pos-menu-tile b { font-size: 16px; line-height: 1.35; }
+.pos-modal.keyboard-mode .pos-menu-tile .pos-item-price { font-size: 18px; font-weight: 800; }
+.pos-modal.keyboard-mode .pos-menu-tile .pos-item-code { font-size: 12px; }
+.pos-modal .pos-category-list button { font-size: 15px; }
+.pos-modal .pos-cart-heading h3 { font-size: 23px; }
+.pos-modal .pos-cart-heading span,
+.pos-modal .pos-bill-item small { font-size: 14px; }
+.pos-modal .pos-bill-item b { font-size: 16px; }
+.pos-modal .pos-bill-line > b { font-size: 18px; }
+.pos-modal .bill-quantity b { font-size: 15px; }
+.pos-modal .bill-total { font-size: 17px; }
+.pos-modal .bill-total b { font-size: 28px; }
+.pos-modal .pos-item-options .field { font-size: 14px; }
+
+.table-wrap,
+.scroll { min-width: 0; }
+input,
+select,
+textarea { color: var(--ink); }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible { outline-color: var(--g); }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .side nav button { min-width: 54px; min-height: 56px; font-size: 12px; line-height: 1.25; }
+  .nav-icon { font-size: 19px; }
+  .top { font-size: 14px; }
+  .top-actions > span { font-size: 14px; }
+  .page-head h1 { font-size: 29px; }
+  .page-head p { font-size: 15px; }
+  .metric span { font-size: 14px; }
+  .metric strong { font-size: clamp(24px, 6vw, 29px); }
+  .panel h2 { font-size: 21px; }
+  .panel-head p { font-size: 14px; }
+  .field { font-size: 15px; }
+  .field input,
+  .field select,
+  .toolbar input,
+  .toolbar select { min-height: 48px; font-size: 16px; }
+  .btn { min-height: 46px; font-size: 15px; }
+  th { font-size: 12px; }
+  td { font-size: 14px; }
+  .actions button { min-height: 42px; font-size: 13px; }
+  .toolbar input,
+  .toolbar select { font-size: 15px; }
+  .pos-modal .pos-service-tabs button { font-size: 15px; }
+  .pos-modal .pos-category-list button { font-size: 14px; }
+  .pos-modal:not(.keyboard-mode) .pos-menu-tile b { font-size: 17px; }
+  .pos-modal:not(.keyboard-mode) .pos-menu-tile .pos-item-price { font-size: 19px; }
+  .pos-modal .pos-cart-heading h3 { font-size: 22px; }
+  .paid-bill-summary-main small,
+  .paid-bill-summary-total small,
+  .paid-bill-details small { font-size: 13px; }
+}
+
+@media (max-width: 420px) {
+  .content { padding-right: 12px; padding-left: 12px; }
+  .page-head h1 { font-size: 27px; }
+  .panel { padding: 14px; }
+  .side nav button { font-size: 11px; }
+  .pos-modal .pos-service-tabs button { font-size: 14px; }
+  .pos-modal .pos-category-list button { font-size: 13px; }
+  .pos-modal:not(.keyboard-mode) .pos-menu-tile b { font-size: 16px; }
+  .pos-modal:not(.keyboard-mode) .pos-menu-tile .pos-item-price { font-size: 18px; }
+  .pos-modal .bill-total b { font-size: 25px; }
+}
+
+/* Keep dish prices on one visible line on compact phones. */
+@container pos-dialog (max-width: 600px) {
+  .pos-modal:not(.keyboard-mode) .pos-menu-grid {
+    grid-auto-rows: minmax(128px, auto);
+  }
+  .pos-modal:not(.keyboard-mode) .pos-menu-tile {
+    height: auto;
+    min-height: 128px;
+  }
+  .pos-modal:not(.keyboard-mode) .pos-menu-tile small {
+    display: flex;
+    min-width: 0;
+    align-items: flex-end;
+    gap: 5px;
+    overflow-wrap: anywhere;
+  }
+  .pos-modal:not(.keyboard-mode) .pos-menu-tile .pos-item-price {
+    display: inline-block;
+    flex: 0 0 auto;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    line-height: 1.25;
+  }
+}
+
+/* Keep mobile action labels intact; let the navigation strip scroll when needed. */
+.btn,
+.actions button,
+.side nav button,
+.toolbar button[data-filter],
+.toolbar button[data-channel-filter],
+.order-view-tabs > button {
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+@media (max-width: 760px) {
+  .side nav {
+    flex: 1 1 0;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+  }
+
+  .side nav button {
+    flex: 0 0 auto;
+    width: max-content;
+    min-width: 72px;
+    padding-right: 9px;
+    padding-left: 9px;
+    scroll-snap-align: start;
+  }
+
+  .toolbar:has(> button[data-filter]) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .toolbar:has(> button[data-filter]) > input {
+    grid-column: 1 / -1;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .toolbar:has(> button[data-filter]) > button[data-filter],
+  .toolbar:has(> button[data-filter]) > button[data-channel-filter] {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 4px;
+    font-size: clamp(11px, 3.4vw, 14px);
+    line-height: 1.15;
+  }
+
+  .modal-actions:not(.order-actions) > .btn,
+  .page-actions > .btn {
+    min-width: 0;
+    padding-right: 9px;
+    padding-left: 9px;
+    font-size: clamp(11px, 3.5vw, 14px);
+  }
+
+  .pos-modal .modal-actions.order-actions > .btn {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+    font-size: clamp(10px, 2.9vw, 12px);
+  }
+}
+
+@media (max-width: 380px) {
+  .side nav button { min-width: 68px; }
+  .toolbar:has(> button[data-filter]) > button[data-filter],
+  .toolbar:has(> button[data-filter]) > button[data-channel-filter] {
+    padding-right: 2px;
+    padding-left: 2px;
+    font-size: 11px;
+  }
+}
+
+.pos-discount-controls #discount-value-field {
+  display: grid;
+  gap: 7px;
+}
+
+.discount-value-label {
+  color: var(--ink);
+  font-size: inherit;
+  font-weight: 650;
+}
+
+.discount-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.discount-preset {
+  min-height: 34px;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--g);
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.discount-preset:hover,
+.discount-preset.active {
+  border-color: var(--g);
+  background: color-mix(in srgb, var(--g) 13%, var(--surface));
+}
+
+.pos-discount-controls #discount-value-field[hidden] {
+  display: none;
+}
+
+.part-payment-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.part-payment-inputs label {
+  display: block;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.part-payment-inputs input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.settlement-modal .split-payment-fields[hidden] {
+  display: none;
+}
+
+.pos-payments #part-payment-field > b {
+  align-self: end;
+}
+
+@media (max-width: 560px) {
+  .discount-presets { gap: 5px; }
+  .discount-preset { min-height: 40px; flex: 1 1 auto; }
+}

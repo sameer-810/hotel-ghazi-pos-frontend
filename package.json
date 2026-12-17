@@ -1,0 +1,21 @@
+{
+  "name": "al-gazi-frontend",
+  "version": "1.0.0",
+  "description": "Web admin dashboard for managing restaurant menu, orders, inventory, and reports.",
+  "main": "app-v2.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sameer-810/al-gazi-pos-frontend.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/sameer-810/al-gazi-pos-frontend/issues"
+  },
+  "homepage": "https://github.com/sameer-810/al-gazi-pos-frontend#readme"
+}
