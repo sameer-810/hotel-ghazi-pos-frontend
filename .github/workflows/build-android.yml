@@ -1,0 +1,78 @@
+name: Build Android APK (Expo cloud)
+
+# Builds the Al-Gazi POS app on Expo's cloud (EAS) and puts the APK download link
+# on the run's summary page. Needs the repository secret EXPO_TOKEN.
+# Runs in Samir's frontend repo (sameer-810/hotel-ghazi-pos-frontend) when something in mobile/ changes
+# on main, or by hand: Actions → this workflow → Run workflow. In other copies of the code it does nothing.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'mobile/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build APK
+    if: github.repository == 'sameer-810/hotel-ghazi-pos-frontend'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check the Expo token is set
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Add the EXPO_TOKEN secret: repo Settings → Secrets and variables → Actions → New repository secret."
+            exit 1
+          fi
+
+      - name: Build APK on Expo
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          # --json puts only the build result on stdout; progress still shows in the log.
+          npx eas-cli@latest build --platform android --profile preview --non-interactive --json > "$RUNNER_TEMP/eas-build.json"
+          cat "$RUNNER_TEMP/eas-build.json"
+
+      - name: Add APK link to the summary
+        if: success()
+        run: |
+          FILE="$RUNNER_TEMP/eas-build.json"
+          APK_URL=$(jq -r '.[0].artifacts.applicationArchiveUrl // .[0].artifacts.buildUrl // empty' "$FILE")
+          BUILD_ID=$(jq -r '.[0].id // empty' "$FILE")
+          ACCOUNT=$(jq -r '.[0].project.ownerAccount.name // empty' "$FILE")
+          SLUG=$(jq -r '.[0].project.slug // empty' "$FILE")
+          VERSION=$(jq -r '.[0].appVersion // empty' "$FILE")
+          {
+            echo "## 📱 Al-Gazi POS APK ready"
+            echo ""
+            if [ -n "$APK_URL" ]; then
+              echo "### [⬇️ Download APK]($APK_URL)"
+              echo ""
+              echo "\`$APK_URL\`"
+            else
+              echo "Build finished but no APK link came back. Check the build on expo.dev."
+            fi
+            echo ""
+            [ -n "$VERSION" ] && echo "- **Version:** $VERSION"
+            if [ -n "$ACCOUNT" ] && [ -n "$SLUG" ] && [ -n "$BUILD_ID" ]; then
+              echo "- **Build page:** https://expo.dev/accounts/$ACCOUNT/projects/$SLUG/builds/$BUILD_ID"
+            fi
+            echo "- **Commit:** ${GITHUB_SHA::7}"
+          } >> "$GITHUB_STEP_SUMMARY"

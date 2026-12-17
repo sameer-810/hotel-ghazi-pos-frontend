@@ -1,0 +1,3 @@
+# Only the website is published. The Android app and CI files are not.
+mobile/
+.github/
