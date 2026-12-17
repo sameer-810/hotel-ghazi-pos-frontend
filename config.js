@@ -4,7 +4,7 @@
  */
 
 // Production (Render backend)
-window.API_URL = "https://al-gazi-pos-backend.onrender.com";
+window.API_URL = "https://hotel-ghazi-pos-backend.onrender.com";
 
 // Development (Local backend) - uncomment to use local
 // window.API_URL = "http://localhost:10000";
