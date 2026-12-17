@@ -1,7 +1,7 @@
 name: Build Android APK (Expo cloud)
 
-# Builds the Al-Gazi POS app on Expo's cloud (EAS) and puts the APK download link
-# on the run's summary page. Needs the repository secret EXPO_TOKEN.
+# Builds the Al-Gazi POS app on Expo's cloud (EAS), attaches the APK to a new GitHub Release
+# (repo → Releases) and puts the download link on the run's summary page. Needs the repository secret EXPO_TOKEN.
 # Runs in Samir's frontend repo (sameer-810/hotel-ghazi-pos-frontend) when something in mobile/ changes
 # on main, or by hand: Actions → this workflow → Run workflow. In other copies of the code it does nothing.
 
@@ -18,6 +18,8 @@ jobs:
     if: github.repository == 'sameer-810/hotel-ghazi-pos-frontend'
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    permissions:
+      contents: write   # to create the GitHub Release
     defaults:
       run:
         working-directory: mobile
@@ -76,3 +78,25 @@ jobs:
             fi
             echo "- **Commit:** ${GITHUB_SHA::7}"
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish the APK as a GitHub Release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          FILE="$RUNNER_TEMP/eas-build.json"
+          APK_URL=$(jq -r ".[0].artifacts.applicationArchiveUrl // empty" "$FILE")
+          VERSION=$(jq -r ".[0].appVersion // \"1.0.0\"" "$FILE")
+          if [ -z "$APK_URL" ]; then echo "::error::Expo returned no APK file."; exit 1; fi
+          TAG="v${VERSION}-build${GITHUB_RUN_NUMBER}"
+          APK="$RUNNER_TEMP/Al-Gazi-POS-${VERSION}-build${GITHUB_RUN_NUMBER}.apk"
+          curl -fsSL -o "$APK" "$APK_URL"
+          gh release create "$TAG" "$APK" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Al-Gazi POS ${VERSION} (build ${GITHUB_RUN_NUMBER})" \
+            --notes "Android app for Al-Gazi POS, built from commit ${GITHUB_SHA::7}.
+
+          **To install:** download the .apk below on the phone, tap it, and allow \"Install unknown apps\" if Android asks. Installing over an older Al-Gazi POS keeps its data." \
+            --latest
+          echo "- **Release:** ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/${TAG}" >> "$GITHUB_STEP_SUMMARY"
